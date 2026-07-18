@@ -27,6 +27,8 @@ def main():
 @click.option('--depth-max', default=100.0, help='Maximum depth in meters')
 @click.option('--sky-threshold', default=80.0, help='Sky depth threshold (0 to disable)')
 @click.option('--outlier-pruning', default=0.0, help='Outlier removal strength (0=off, 1=aggressive)')
+@click.option('--grazing-angle', default=65.0, help='Grazing angle threshold in degrees (90 to disable)')
+@click.option('--sparse-pruning', default=0.3, help='Sparse region pruning strength (0 to disable)')
 @click.option('--global-scale', default=1.0, help='Depth scale multiplier')
 @click.option('--sharp-cubemap-size', type=int, default=1536,
               help='Cubemap face size for SHARP (default 1536)')
@@ -65,6 +67,8 @@ def main():
               help='Keep UniSHARP raw PLY, gifs, and metadata')
 @click.option('--unisharp-raw-output-dir', type=click.Path(), default=None,
               help='Persist the UniSHARP working dir here (default: temp dir)')
+@click.option('--flip-y', is_flag=True,
+              help='Flip the Y and Z axes (180 degree rotation about X) for OpenCV/Y-down viewers')
 def convert(
     input_path: str,
     output_path: str,
@@ -75,6 +79,8 @@ def convert(
     depth_max: float,
     sky_threshold: float,
     outlier_pruning: float,
+    grazing_angle: float,
+    sparse_pruning: float,
     global_scale: float,
     sharp_cubemap_size: int,
     sharp_projection: str,
@@ -97,6 +103,7 @@ def convert(
     unisharp_format_mode: str,
     unisharp_save_debug: bool,
     unisharp_raw_output_dir: str,
+    flip_y: bool,
 ):
     """
     Convert equirectangular panorama to Gaussian splat PLY.
@@ -130,9 +137,6 @@ def convert(
         device=device,
         depth_model=depth_model,
         use_mock_dap=mock_dap,
-        sharp_refine=sharp_refine,
-        sharp_cubemap_size=sharp_cubemap_size,
-        sharp_projection_mode=sharp_projection,
         generator=generator,
     )
 
@@ -145,6 +149,8 @@ def convert(
             sky_threshold=sky_threshold,
             stride=stride,
             outlier_pruning=outlier_pruning,
+            grazing_angle=grazing_angle,
+            sparse_pruning=sparse_pruning,
             global_scale=global_scale,
             force_erp=force_erp,
             generator=generator or depth_model,
@@ -161,6 +167,7 @@ def convert(
             unisharp_format_mode=unisharp_format_mode,
             unisharp_save_debug=unisharp_save_debug,
             unisharp_raw_output_dir=unisharp_raw_output_dir,
+            flip_y=flip_y,
         )
 
     if batch:

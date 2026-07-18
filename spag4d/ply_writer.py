@@ -27,6 +27,7 @@ def save_ply_gsplat(
     path: str,
     sh_degree: int = 0,
     colors_linear: bool = True,
+    flip_y: bool = False,
 ) -> None:
     """
     Save Gaussians to PLY format compatible with gsplat viewers.
@@ -60,8 +61,16 @@ def save_ply_gsplat(
         raise ValueError("No valid Gaussians to save")
     
     # Coordinate system: Y-up (OpenGL convention) — no transform needed.
-    means_out = means
-    quats_out = quats
+    if flip_y:
+        means_out = means.copy()
+        means_out[:, 1] = -means[:, 1]
+        means_out[:, 2] = -means[:, 2]
+        
+        q_rot = np.array([1.0, 0.0, 0.0, 0.0])  # 180 deg about X
+        quats_out = _quat_multiply(q_rot, quats)
+    else:
+        means_out = means
+        quats_out = quats
 
     
     # ─────────────────────────────────────────────────────────────────

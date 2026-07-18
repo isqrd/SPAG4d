@@ -130,10 +130,9 @@ class DA360Model:
         try:
             import gdown
             # DA360_large.pth file ID from Google Drive
-            gdown.download(
+            gdown.download_folder(
                 url=DA360_CONFIG["gdrive_folder"],
                 output=str(DA360_CACHE_DIR),
-                fuzzy=True,
                 quiet=False,
             )
             if cache_path.exists():

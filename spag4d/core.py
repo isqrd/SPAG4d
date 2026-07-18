@@ -114,6 +114,7 @@ class SPAG4D:
         unisharp_format_mode: str = "copy",
         unisharp_save_debug: bool = False,
         unisharp_raw_output_dir: Optional[str] = None,
+        flip_y: bool = False,
     ) -> ConversionResult:
         """
         Convert equirectangular panorama to Gaussian splat PLY.
@@ -297,7 +298,7 @@ class SPAG4D:
         n_gaussians = gaussians['means'].shape[0]
         print(f"[SPAG4D] Saving PLY ({n_gaussians:,} Gaussians)...", flush=True)
         t_save = time.time()
-        save_ply_gsplat(gaussians, output_path, sh_degree=0, colors_linear=colors_linear)
+        save_ply_gsplat(gaussians, output_path, sh_degree=0, colors_linear=colors_linear, flip_y=flip_y)
         print(f"[SPAG4D] Save complete in {time.time() - t_save:.1f}s")
 
         processing_time = time.time() - start_time
