@@ -204,7 +204,7 @@ class DAPModel:
         # Cap input resolution to prevent OOM on very large images (e.g. 8192×4096).
         # DAP's DPT head uses dense convolutions — memory scales quadratically with resolution.
         # Downsample before inference, upsample depth output to original size afterwards.
-        MAX_INPUT_WIDTH = 4096
+        MAX_INPUT_WIDTH = 2048
         did_downscale = False
         if W > MAX_INPUT_WIDTH:
             scale = MAX_INPUT_WIDTH / W
