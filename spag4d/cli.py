@@ -30,6 +30,7 @@ def main():
 @click.option('--grazing-angle', default=65.0, help='Grazing angle threshold in degrees (90 to disable)')
 @click.option('--sparse-pruning', default=0.3, help='Sparse region pruning strength (0 to disable)')
 @click.option('--global-scale', default=1.0, help='Depth scale multiplier')
+@click.option('--depth-npy-path', default=None, help='Save raw depth map as numpy array here')
 @click.option('--sharp-cubemap-size', type=int, default=1536,
               help='Cubemap face size for SHARP (default 1536)')
 @click.option('--sharp-projection', type=click.Choice(['cubemap', 'icosahedral']),
@@ -82,6 +83,7 @@ def convert(
     grazing_angle: float,
     sparse_pruning: float,
     global_scale: float,
+    depth_npy_path: str,
     sharp_cubemap_size: int,
     sharp_projection: str,
     force_erp: bool,
@@ -152,6 +154,7 @@ def convert(
             grazing_angle=grazing_angle,
             sparse_pruning=sparse_pruning,
             global_scale=global_scale,
+            depth_npy_path=depth_npy_path,
             force_erp=force_erp,
             generator=generator or depth_model,
             side_count=side_count,
